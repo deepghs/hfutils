@@ -139,7 +139,8 @@ def tar_create_index_for_directory(src_tar_directory: str, dst_index_directory: 
     :rtype: str
     """
     dst_index_directory = dst_index_directory or src_tar_directory
-    for tar_file in tqdm(glob.glob(os.path.join(src_tar_directory, '**', '*.tar'), recursive=True), silent=silent):
+    for tar_file in tqdm(glob.glob(os.path.join(glob.escape(src_tar_directory), '**', '*.tar'), recursive=True),
+                         silent=silent):
         p_idx_file = os.path.join(dst_index_directory, os.path.relpath(tar_file, src_tar_directory))
         idx_body, _ = os.path.splitext(p_idx_file)
         idx_file = f'{idx_body}.json'
