@@ -168,6 +168,11 @@ class TestIndexMake:
             with open(os.path.join('idx_dir', 'subdir', '1', 'raw.json'), 'r') as f:
                 assert json.load(f) == idx_data
 
+    def test_tar_create_index_for_directory_with_brackets(self, raw_tar):
+        with isolated_directory({os.path.join('[artist] images', 'raw.tar'): raw_tar}):
+            tar_create_index_for_directory('[artist] images')
+            assert os.path.exists(os.path.join('[artist] images', 'raw.json'))
+
     def test_tar_create_index_subdir_no_hash(self, raw_tar):
         with isolated_directory({os.path.join('subdir', 'raw.tar'): raw_tar}):
             tar_create_index(os.path.join('subdir', 'raw.tar'), with_hash=False)

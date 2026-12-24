@@ -33,6 +33,7 @@ def walk_files(directory: str, pattern: Optional[str] = None, ) -> Iterator[str]
     >>> for file in walk_files('/path/to/directory'):
     ...     print(file)
     """
-    for path in glob.glob(os.path.abspath(os.path.join(directory, pattern or os.path.join('**', '*'))), recursive=True):
+    root = glob.escape(os.path.abspath(directory))  # brackets in the directory name are not wildcards
+    for path in glob.glob(os.path.abspath(os.path.join(root, pattern or os.path.join('**', '*'))), recursive=True):
         if os.path.isfile(path):
             yield os.path.relpath(path, start=os.path.abspath(directory))
